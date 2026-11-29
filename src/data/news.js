@@ -42,7 +42,7 @@ export const news = [
     date: '2026-11-25',
     title: '3rd Degree Diploma at an International Competition in Turkmenistan',
     excerpt:
-      'GSAL researchers Hafiz Bilal and Muhammad Mehdi won a Diploma of the 3rd Degree in the IT Projects category at the same competition, organized by the Turkmen Agricultural Institute. Their project, CottonAI, maps cotton fields across Pakistan from satellite embeddings and tracks each field\'s season with live data from Google Earth Engine. Supervised by Dr. Adeel Ahmad.',
+      'GSAL researchers Hafiz Muhammad Bilal Tipu and Muhammad Mehdi won a Diploma of the 3rd Degree in the IT Projects category at the same competition, organized by the Turkmen Agricultural Institute. Their project, CottonAI, maps cotton fields across Pakistan from satellite embeddings and tracks each field\'s season with live data from Google Earth Engine. Supervised by Dr. Adeel Ahmad.',
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7531247230448529408',
     image: '/images/team/diploma_bilal_mehdi.jpeg',
   },
