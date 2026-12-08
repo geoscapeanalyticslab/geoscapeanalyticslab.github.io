@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { X, ArrowUpRight, Award } from 'lucide-react'
 import { news } from '../data/news'
+import { achievements } from '../data/achievements'
 import Gallery from '../components/Gallery'
 import ScrollReveal from '../components/ScrollReveal'
 import { LinkedInIcon } from '../components/SocialIcons'
@@ -149,6 +150,90 @@ function NewsRow({ item, onZoom }) {
   )
 }
 
+// One achievement: an award card with its image, the body that gave it, and who won it.
+function AchievementCard({ item, onZoom }) {
+  return (
+    <article
+      className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 bg-white transition-shadow duration-300 hover:shadow-lg"
+      style={inter}
+    >
+      <NewsImage
+        item={item}
+        onZoom={onZoom}
+        className="h-48 w-full shrink-0"
+      />
+
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">
+        <Dateline date={item.date} kicker="Achievement" />
+
+        <h3
+          className="font-bold text-slate-900"
+          style={{ ...serif, fontSize: '1.12rem', lineHeight: 1.32 }}
+        >
+          {item.title}
+        </h3>
+
+        {item.org && (
+          <p
+            className="font-semibold text-slate-700"
+            style={{ fontSize: '0.82rem', lineHeight: 1.5 }}
+          >
+            {item.org}
+          </p>
+        )}
+
+        {item.people && (
+          <p
+            className="inline-flex items-start gap-1.5 font-semibold"
+            style={{ color: ACCENT, fontSize: '0.82rem', lineHeight: 1.5 }}
+          >
+            <Award size={14} strokeWidth={2.5} className="mt-[2px] shrink-0" />
+            <span>{item.people}</span>
+          </p>
+        )}
+
+        {item.excerpt && (
+          <p className="text-slate-600" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
+            {item.excerpt}
+          </p>
+        )}
+
+        <div className="mt-auto pt-2">
+          <LinkedInLink href={item.linkedin} compact />
+        </div>
+      </div>
+    </article>
+  )
+}
+
+// The Achievements section: awards, honours and recognitions, newest first.
+function Achievements({ onZoom }) {
+  const items = [...achievements].sort((a, b) => new Date(b.date) - new Date(a.date))
+  if (items.length === 0) return null
+
+  return (
+    <section className="mx-auto max-w-4xl px-6 pb-12 sm:pb-16">
+      <div className="mb-6 flex items-center gap-4">
+        <h2
+          className="font-bold uppercase tracking-[0.2em] text-slate-500"
+          style={{ ...serif, fontSize: '0.78rem' }}
+        >
+          Achievements
+        </h2>
+        <span className="h-px flex-1 bg-slate-900/15" />
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        {items.map((item, i) => (
+          <ScrollReveal key={item.id} delay={i * 0.06} className="h-full">
+            <AchievementCard item={item} onZoom={onZoom} />
+          </ScrollReveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function News() {
   // oldest first, so each new item lands at the bottom of the page
   const items = [...news].sort((a, b) => new Date(a.date) - new Date(b.date))
@@ -187,6 +272,9 @@ export default function News() {
           </>
         )}
       </section>
+
+      {/* Achievements: awards, honours and recognitions */}
+      <Achievements onZoom={setZoom} />
 
       {/* Photo gallery (Seminars, Presentations, Lab Visits) */}
       <Gallery />
