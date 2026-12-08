@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { X, ArrowUpRight } from 'lucide-react'
+import { X, ArrowUpRight, Award } from 'lucide-react'
 import { news } from '../data/news'
 import Gallery from '../components/Gallery'
 import ScrollReveal from '../components/ScrollReveal'
