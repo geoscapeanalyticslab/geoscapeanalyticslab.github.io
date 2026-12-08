@@ -213,12 +213,18 @@ function Achievements({ onZoom }) {
 
   return (
     <section className="mx-auto max-w-4xl px-6 pb-12 sm:pb-16">
-      <div className="mb-6 flex items-center gap-4">
+      <div className="mb-7 flex items-center gap-4">
         <h2
-          className="font-bold uppercase tracking-[0.2em] text-slate-500"
-          style={{ ...serif, fontSize: '0.78rem' }}
+          className="relative inline-block font-black text-slate-900"
+          style={{ ...serif, fontSize: '1.9rem', lineHeight: 1.18 }}
         >
-          Achievements
+          {/* highlighter stroke behind the word */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-[-0.12em] bottom-[0.1em] z-0 h-[0.44em] rounded-[2px]"
+            style={{ background: ACCENT + '3d' }}
+          />
+          <span className="relative z-10">Achievements</span>
         </h2>
         <span className="h-px flex-1 bg-slate-900/15" />
       </div>
