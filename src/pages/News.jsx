@@ -150,57 +150,78 @@ function NewsRow({ item, onZoom }) {
   )
 }
 
-// One achievement: an award card with its image, the body that gave it, and who won it.
+// One achievement: a card in the same shape as the project cards.
 function AchievementCard({ item, onZoom }) {
   return (
     <article
-      className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-900/10 bg-white transition-shadow duration-300 hover:shadow-lg"
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
       style={inter}
     >
-      <NewsImage
-        item={item}
-        onZoom={onZoom}
-        className="h-48 w-full shrink-0"
-      />
+      {/* Top: the certificate on a light tint, click to zoom */}
+      <button
+        type="button"
+        onClick={() => item.image && onZoom(item)}
+        aria-label={`Zoom image: ${item.title}`}
+        className="relative flex h-[190px] items-center justify-center px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d9462]/60"
+        style={{ background: ACCENT + '1a', cursor: item.image ? 'zoom-in' : 'default' }}
+      >
+        {item.image ? (
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="max-h-[150px] max-w-[85%] object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <Award size={54} strokeWidth={1.4} style={{ color: ACCENT }} />
+        )}
+      </button>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">
-        <Dateline date={item.date} kicker="Achievement" />
-
-        <h3
-          className="font-bold text-slate-900"
-          style={{ ...serif, fontSize: '1.12rem', lineHeight: 1.32 }}
+      {/* Lower half: accent fading into charcoal so white text stays readable */}
+      <div
+        className="relative flex flex-1 flex-col gap-2 p-5"
+        style={{ background: `linear-gradient(180deg, ${ACCENT} 0%, #3a4047 58%, #1b1e22 100%)` }}
+      >
+        <span
+          className="font-bold uppercase tracking-[0.16em] text-white/70"
+          style={{ fontSize: '0.64rem' }}
         >
+          {formatDate(item.date)}
+        </span>
+
+        <h3 className="font-bold text-white" style={{ fontSize: '1.15rem', lineHeight: 1.3 }}>
           {item.title}
         </h3>
 
         {item.org && (
-          <p
-            className="font-semibold text-slate-700"
-            style={{ fontSize: '0.82rem', lineHeight: 1.5 }}
-          >
+          <p className="text-white/80" style={{ fontSize: '0.86rem', lineHeight: 1.5 }}>
             {item.org}
           </p>
         )}
 
         {item.people && (
           <p
-            className="inline-flex items-start gap-1.5 font-semibold"
-            style={{ color: ACCENT, fontSize: '0.82rem', lineHeight: 1.5 }}
+            className="flex items-start gap-1.5 font-semibold text-white/90"
+            style={{ fontSize: '0.82rem', lineHeight: 1.45 }}
           >
-            <Award size={14} strokeWidth={2.5} className="mt-[2px] shrink-0" />
+            <Award size={14} strokeWidth={2.5} className="mt-[3px] shrink-0" />
             <span>{item.people}</span>
           </p>
         )}
 
-        {item.excerpt && (
-          <p className="text-slate-600" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
-            {item.excerpt}
-          </p>
+        {item.linkedin && (
+          <a
+            href={item.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 font-bold text-slate-900 transition-all duration-200 hover:scale-[1.02] hover:bg-slate-100"
+            style={{ fontSize: '0.875rem' }}
+          >
+            <LinkedInIcon size={15} />
+            Read the post
+            <ArrowUpRight size={14} strokeWidth={2.5} />
+          </a>
         )}
-
-        <div className="mt-auto pt-2">
-          <LinkedInLink href={item.linkedin} compact />
-        </div>
       </div>
     </article>
   )
@@ -212,8 +233,8 @@ function Achievements({ onZoom }) {
   if (items.length === 0) return null
 
   return (
-    <section className="mx-auto max-w-4xl px-6 pb-12 sm:pb-16">
-      <div className="mb-7 flex items-center gap-4">
+    <section className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
+      <div className="mx-auto mb-8 flex max-w-4xl items-center gap-4">
         <h2
           className="relative inline-block font-black text-slate-900"
           style={{ ...serif, fontSize: '1.9rem', lineHeight: 1.18 }}
@@ -229,9 +250,9 @@ function Achievements({ onZoom }) {
         <span className="h-px flex-1 bg-slate-900/15" />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-[340px] justify-center gap-[24px] min-[760px]:max-[1099px]:grid-cols-[repeat(2,340px)] min-[1100px]:grid-cols-[repeat(3,340px)]">
         {items.map((item, i) => (
-          <ScrollReveal key={item.id} delay={i * 0.06} className="h-full">
+          <ScrollReveal key={item.id} delay={i * 0.08} className="h-full">
             <AchievementCard item={item} onZoom={onZoom} />
           </ScrollReveal>
         ))}
