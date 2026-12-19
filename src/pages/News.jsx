@@ -150,76 +150,100 @@ function NewsRow({ item, onZoom }) {
   )
 }
 
-// One achievement: a card in the same shape as the project cards.
-function AchievementCard({ item, onZoom }) {
+const PAPER = '#f3eee2'
+const INK = '#1c1a17'
+const TILTS = [-1.4, 1.1, -0.7, 1.5, -1.1, 0.8]
+
+const shortDate = d =>
+  new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }).toUpperCase()
+
+// One achievement: a newspaper clipping taped to the page.
+function AchievementCard({ item, index, onZoom }) {
+  const tilt = TILTS[index % TILTS.length]
   return (
     <article
-      className="group relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-900/10 ring-1 ring-slate-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-      style={inter}
+      className="group relative flex h-full w-full flex-col px-5 pt-7 pb-5 shadow-[0_10px_24px_-12px_rgba(28,26,23,0.45)] transition-transform duration-300 ease-out hover:!rotate-0 hover:-translate-y-1"
+      style={{
+        ...serif,
+        color: INK,
+        transform: `rotate(${tilt}deg)`,
+        background: `repeating-linear-gradient(0deg, rgba(28,26,23,0.018) 0 1px, transparent 1px 3px), ${PAPER}`,
+        clipPath:
+          'polygon(0 1.2%, 6% 0, 14% 1%, 25% 0.2%, 37% 1.1%, 50% 0, 63% 0.9%, 75% 0.1%, 87% 1%, 100% 0.3%, 99.4% 100%, 90% 98.9%, 78% 99.8%, 64% 98.8%, 50% 99.7%, 36% 98.9%, 22% 99.8%, 10% 98.8%, 0.5% 99.6%)',
+      }}
     >
-      {/* Top: the certificate on a light tint, click to zoom */}
-      <button
-        type="button"
-        onClick={() => item.image && onZoom(item)}
-        aria-label={`Zoom image: ${item.title}`}
-        className="relative flex h-[190px] items-center justify-center px-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d9462]/60"
-        style={{ background: ACCENT + '1a', cursor: item.image ? 'zoom-in' : 'default' }}
-      >
-        {item.image ? (
-          <img
-            src={item.image}
-            alt={item.title}
-            loading="lazy"
-            className="max-h-[150px] max-w-[85%] object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <Award size={54} strokeWidth={1.4} style={{ color: ACCENT }} />
-        )}
-      </button>
+      {/* strip of tape holding the clipping */}
+      <span
+        aria-hidden="true"
+        className="absolute left-1/2 top-0 h-5 w-24 -translate-x-1/2"
+        style={{ background: 'rgba(214,201,160,0.75)', transform: `translateX(-50%) rotate(${-tilt * 2}deg)` }}
+      />
 
-      {/* Lower half: accent fading into charcoal so white text stays readable */}
+      {/* kicker + dateline */}
       <div
-        className="relative flex flex-1 flex-col gap-2 p-5"
-        style={{ background: `linear-gradient(180deg, ${ACCENT} 0%, #3a4047 58%, #1b1e22 100%)` }}
+        className="flex items-center justify-between gap-2 border-b-[3px] border-double pb-1.5 font-bold uppercase"
+        style={{ borderColor: INK, fontSize: '0.62rem', letterSpacing: '0.16em' }}
       >
-        <span
-          className="font-bold uppercase tracking-[0.16em] text-white/70"
-          style={{ fontSize: '0.64rem' }}
+        <span className="truncate" style={{ color: ACCENT }}>{item.kicker || item.title}</span>
+        <span className="shrink-0 pl-2 opacity-70">{shortDate(item.date)}</span>
+      </div>
+
+      {/* headline */}
+      <h3
+        className="mt-3 font-black uppercase"
+        style={{ fontSize: '1.28rem', lineHeight: 1.08, letterSpacing: '-0.01em' }}
+      >
+        {item.headline || item.title}
+      </h3>
+
+      {/* photo, newsprint grey until hovered */}
+      <figure className="mt-3">
+        <button
+          type="button"
+          onClick={() => item.image && onZoom(item)}
+          aria-label={`Zoom image: ${item.title}`}
+          className="flex h-[150px] w-full items-center justify-center border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d9462]/60"
+          style={{ borderColor: INK + '33', background: '#e6dfcd', cursor: item.image ? 'zoom-in' : 'default' }}
         >
-          {formatDate(item.date)}
-        </span>
+          {item.image ? (
+            <img
+              src={item.image}
+              alt={item.title}
+              loading="lazy"
+              className="max-h-[134px] max-w-[88%] object-contain grayscale-[85%] sepia-[25%] contrast-110 transition-[filter] duration-500 group-hover:grayscale-0 group-hover:sepia-0"
+            />
+          ) : (
+            <Award size={48} strokeWidth={1.4} style={{ color: ACCENT }} />
+          )}
+        </button>
 
-        <h3 className="font-bold text-white" style={{ fontSize: '1.15rem', lineHeight: 1.3 }}>
-          {item.title}
-        </h3>
-
-        {item.org && (
-          <p className="text-white/80" style={{ fontSize: '0.86rem', lineHeight: 1.5 }}>
-            {item.org}
-          </p>
-        )}
-
-        {item.people && (
-          <p
-            className="flex items-start gap-1.5 font-semibold text-white/90"
-            style={{ fontSize: '0.82rem', lineHeight: 1.45 }}
+        {(item.caption || item.org) && (
+          <figcaption
+            className="mt-2 border-l-2 pl-2.5 italic"
+            style={{ borderColor: ACCENT, fontSize: '0.86rem', lineHeight: 1.45 }}
           >
-            <Award size={14} strokeWidth={2.5} className="mt-[3px] shrink-0" />
-            <span>{item.people}</span>
-          </p>
+            {item.caption || item.org}
+          </figcaption>
         )}
+      </figure>
 
+      {/* footer: source + link, like "continued on page 4" */}
+      <div
+        className="mt-auto flex items-center justify-between gap-3 border-t pt-2.5"
+        style={{ borderColor: INK + '40', fontSize: '0.72rem' }}
+      >
+        <span className="uppercase tracking-[0.14em] opacity-60">Page A{index + 1}</span>
         {item.linkedin && (
           <a
             href={item.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 font-bold text-slate-900 transition-all duration-200 hover:scale-[1.02] hover:bg-slate-100"
-            style={{ fontSize: '0.875rem' }}
+            className="inline-flex shrink-0 items-center gap-1 font-bold underline-offset-4 hover:underline"
+            style={{ color: ACCENT }}
           >
-            <LinkedInIcon size={15} />
-            Read the post
-            <ArrowUpRight size={14} strokeWidth={2.5} />
+            <LinkedInIcon size={12} />
+            Full story
+            <ArrowUpRight size={12} strokeWidth={2.5} />
           </a>
         )}
       </div>
@@ -227,33 +251,38 @@ function AchievementCard({ item, onZoom }) {
   )
 }
 
-// The Achievements section: awards, honours and recognitions, newest first.
+// The Achievements section: a mini front page of clippings, newest first.
 function Achievements({ onZoom }) {
   const items = [...achievements].sort((a, b) => new Date(b.date) - new Date(a.date))
   if (items.length === 0) return null
 
   return (
     <section className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
-      <div className="mx-auto mb-8 flex max-w-4xl items-center gap-4">
+      {/* masthead */}
+      <header className="mx-auto mb-10 max-w-5xl text-center" style={{ ...serif, color: INK }}>
+        <div className="border-y-[3px] border-double py-1" style={{ borderColor: INK }}>
+          <div
+            className="flex items-center justify-between px-1 uppercase"
+            style={{ fontSize: '0.62rem', letterSpacing: '0.2em' }}
+          >
+            <span>GSAL Edition</span>
+            <span className="hidden sm:inline">Honours · Awards · Recognition</span>
+            <span>{items.length} Stories</span>
+          </div>
+        </div>
         <h2
-          className="relative inline-block font-black text-slate-900"
-          style={{ ...serif, fontSize: '1.9rem', lineHeight: 1.18 }}
+          className="py-2 font-black"
+          style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', lineHeight: 1, letterSpacing: '-0.02em' }}
         >
-          {/* highlighter stroke behind the word */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-[-0.12em] bottom-[0.1em] z-0 h-[0.44em] rounded-[2px]"
-            style={{ background: ACCENT + '3d' }}
-          />
-          <span className="relative z-10">Achievements</span>
+          The Achievements Gazette
         </h2>
-        <span className="h-px flex-1 bg-slate-900/15" />
-      </div>
+        <div className="border-t" style={{ borderColor: INK }} />
+      </header>
 
-      <div className="grid grid-cols-[340px] justify-center gap-[24px] min-[760px]:max-[1099px]:grid-cols-[repeat(2,340px)] min-[1100px]:grid-cols-[repeat(3,340px)]">
+      <div className="grid grid-cols-[320px] justify-center gap-x-10 gap-y-12 min-[760px]:max-[1099px]:grid-cols-[repeat(2,320px)] min-[1100px]:grid-cols-[repeat(3,320px)]">
         {items.map((item, i) => (
           <ScrollReveal key={item.id} delay={i * 0.08} className="h-full">
-            <AchievementCard item={item} onZoom={onZoom} />
+            <AchievementCard item={item} index={i} onZoom={onZoom} />
           </ScrollReveal>
         ))}
       </div>
