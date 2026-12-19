@@ -18,7 +18,7 @@ export const achievements = [
     date: '2026-11-25',
     title: '3rd Degree Diploma',
     headline: 'GSAL Takes Third in IT Projects',
-    caption: 'Bilal Tipu and Muhammad Mehdi win a 3rd Degree Diploma at AGROINNOVATIONS 2026.',
+    caption: 'Hafiz Muhammad Bilal Tipu and Muhammad Mehdi win a 3rd Degree Diploma at AGROINNOVATIONS 2026.',
     org: 'AGROINNOVATIONS 2026 — IT Projects',
     people: 'Hafiz Muhammad Bilal Tipu, Muhammad Mehdi',
     image: '/images/team/diploma_bilal_mehdi.jpeg',
