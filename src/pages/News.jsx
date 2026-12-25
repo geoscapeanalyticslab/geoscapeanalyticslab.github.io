@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { X, ArrowUpRight, Award } from 'lucide-react'
+import { X, ArrowUpRight, Award, Maximize2 } from 'lucide-react'
 import { news } from '../data/news'
 import { achievements } from '../data/achievements'
 import Gallery from '../components/Gallery'
@@ -150,141 +150,124 @@ function NewsRow({ item, onZoom }) {
   )
 }
 
-const PAPER = '#f3eee2'
-const INK = '#1c1a17'
-const TILTS = [-1.4, 1.1, -0.7, 1.5, -1.1, 0.8]
-
-const shortDate = d =>
-  new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }).toUpperCase()
-
-// One achievement: a newspaper clipping taped to the page.
-function AchievementCard({ item, index, onZoom }) {
-  const tilt = TILTS[index % TILTS.length]
+// A light contour pattern frames each original document without cropping it.
+function Contours() {
   return (
-    <article
-      className="group relative flex h-full w-full flex-col px-5 pt-7 pb-5 shadow-[0_10px_24px_-12px_rgba(28,26,23,0.45)] transition-transform duration-300 ease-out hover:!rotate-0 hover:-translate-y-1"
-      style={{
-        ...serif,
-        color: INK,
-        transform: `rotate(${tilt}deg)`,
-        background: `repeating-linear-gradient(0deg, rgba(28,26,23,0.018) 0 1px, transparent 1px 3px), ${PAPER}`,
-        clipPath:
-          'polygon(0 1.2%, 6% 0, 14% 1%, 25% 0.2%, 37% 1.1%, 50% 0, 63% 0.9%, 75% 0.1%, 87% 1%, 100% 0.3%, 99.4% 100%, 90% 98.9%, 78% 99.8%, 64% 98.8%, 50% 99.7%, 36% 98.9%, 22% 99.8%, 10% 98.8%, 0.5% 99.6%)',
-      }}
+    <svg
+      viewBox="0 0 360 212"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      fill="none"
+      stroke="#237768"
+      strokeOpacity=".13"
+      strokeWidth=".8"
     >
-      {/* strip of tape holding the clipping */}
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-0 h-5 w-24 -translate-x-1/2"
-        style={{ background: 'rgba(214,201,160,0.75)', transform: `translateX(-50%) rotate(${-tilt * 2}deg)` }}
-      />
+      {Array.from({ length: 12 }, (_, i) => (
+        <path
+          key={i}
+          transform={`translate(${i * 9} ${i * 8})`}
+          d="M-150 68 C-106 92 -85 65 -72 35 S-24 27 -10 2 S-28 -57 13 -78 S89 -94 93 -133
+             M135 246 C189 232 143 167 217 158 S262 109 306 91 S359 92 386 51"
+        />
+      ))}
+    </svg>
+  )
+}
 
-      {/* kicker + dateline */}
-      <div
-        className="flex items-center justify-between gap-2 border-b-[3px] border-double pb-1.5 font-bold uppercase"
-        style={{ borderColor: INK, fontSize: '0.62rem', letterSpacing: '0.16em' }}
-      >
-        <span className="truncate" style={{ color: ACCENT }}>{item.kicker || item.title}</span>
-        <span className="shrink-0 pl-2 opacity-70">{shortDate(item.date)}</span>
-      </div>
-
-      {/* headline */}
-      <h3
-        className="mt-3 font-black uppercase"
-        style={{ fontSize: '1.28rem', lineHeight: 1.08, letterSpacing: '-0.01em' }}
-      >
-        {item.headline || item.title}
-      </h3>
-
-      {/* photo, newsprint grey until hovered */}
-      <figure className="mt-3">
+function AchievementCard({ item, onZoom }) {
+  const heading = item.headline || item.title
+  const date = new Date(item.date).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  })
+  return (
+    <article className="flex h-full min-w-0 flex-col sm:max-lg:flex-row overflow-hidden rounded-xl border border-[#d9e2e1] bg-white shadow-[0_3px_12px_rgba(27,53,58,0.045)]">
+      {item.image && (
         <button
           type="button"
-          onClick={() => item.image && onZoom(item)}
-          aria-label={`Zoom image: ${item.title}`}
-          className="flex h-[150px] w-full items-center justify-center border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d9462]/60"
-          style={{ borderColor: INK + '33', background: '#e6dfcd', cursor: item.image ? 'zoom-in' : 'default' }}
+          aria-label={`Enlarge image for ${heading}`}
+          onClick={() => onZoom(item)}
+          className="group relative flex h-[clamp(202px,16vw,260px)] w-full shrink-0 cursor-zoom-in sm:max-lg:h-auto sm:max-lg:w-[36%] sm:max-lg:min-h-[216px] sm:max-lg:border-r sm:max-lg:border-b-0 items-center justify-center overflow-hidden border-b border-[#dce7e4] bg-[#edf4f2] py-[17px] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-forest-700"
         >
-          {item.image ? (
-            <img
-              src={item.image}
-              alt={item.title}
-              loading="lazy"
-              className="max-h-[134px] max-w-[88%] object-contain grayscale-[85%] sepia-[25%] contrast-110 transition-[filter] duration-500 group-hover:grayscale-0 group-hover:sepia-0"
-            />
-          ) : (
-            <Award size={48} strokeWidth={1.4} style={{ color: ACCENT }} />
-          )}
+          <Contours />
+          <img
+            src={item.image}
+            alt={item.title}
+            loading="lazy"
+            className="relative max-h-full max-w-[77%] object-contain sm:max-lg:absolute sm:max-lg:max-h-[80%] sm:max-lg:max-w-[70%] shadow-[0_2px_4px_rgba(14,48,47,0.13),0_8px_16px_rgba(14,48,47,0.12)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.05]"
+          />
+          <span className="absolute right-2.5 bottom-2.5 grid size-8 sm:max-lg:right-1.5 sm:max-lg:bottom-1.5 sm:max-lg:size-7 place-items-center rounded-full border border-black/10 bg-white text-forest-900 transition-colors group-hover:bg-forest-900 group-hover:text-white group-focus-visible:bg-forest-900 group-focus-visible:text-white">
+            <Maximize2 size={15} aria-hidden="true" />
+          </span>
         </button>
+      )}
 
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
+        <div className="mb-2.5 flex items-center gap-2 text-[#17685e]">
+          <Award size={18} aria-hidden="true" className="shrink-0" />
+          <span className="text-[max(11px,0.64rem)] font-bold tracking-[0.105em] uppercase" style={inter}>
+            {item.kicker || item.title}
+          </span>
+        </div>
+        <h3 className="text-[clamp(22px,1.64vw,1.25rem)] text-balance leading-[1.18] font-bold tracking-[-0.015em] text-[#142f3b]">
+          {heading}
+        </h3>
         {(item.caption || item.org) && (
-          <figcaption
-            className="mt-2 border-l-2 pl-2.5 italic"
-            style={{ borderColor: ACCENT, fontSize: '0.86rem', lineHeight: 1.45 }}
-          >
+          <p className="mt-2.5 text-pretty text-[#445461]" style={{ fontSize: 'max(16px, 0.94rem)', lineHeight: 1.48 }}>
             {item.caption || item.org}
-          </figcaption>
+          </p>
         )}
-      </figure>
-
-      {/* footer: source + link, like "continued on page 4" */}
-      <div
-        className="mt-auto flex items-center justify-between gap-3 border-t pt-2.5"
-        style={{ borderColor: INK + '40', fontSize: '0.72rem' }}
-      >
-        <span className="uppercase tracking-[0.14em] opacity-60">Page A{index + 1}</span>
-        {item.linkedin && (
-          <a
-            href={item.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 font-bold underline-offset-4 hover:underline"
-            style={{ color: ACCENT }}
-          >
-            <LinkedInIcon size={12} />
-            Full story
-            <ArrowUpRight size={12} strokeWidth={2.5} />
-          </a>
-        )}
+        <div className="mt-auto pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-[#e1e7e6] pt-3 text-[max(12px,0.73rem)]">
+            <time dateTime={item.date} className="text-[#536273]" style={inter}>{date}</time>
+            {item.linkedin && (
+              <a
+                href={item.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${heading} on LinkedIn (opens in a new tab)`}
+                className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-[#15695f] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-700"
+                style={inter}
+              >
+                <LinkedInIcon size={14} />
+                View post
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   )
 }
 
-// The Achievements section: a mini front page of clippings, newest first.
 function Achievements({ onZoom }) {
-  const items = [...achievements].sort((a, b) => new Date(b.date) - new Date(a.date))
-  if (items.length === 0) return null
+  const items = [...achievements].sort((a, b) => b.date.localeCompare(a.date))
+  // Preserve a direct link to this section after the page resets its scroll.
+  useEffect(() => {
+    if (window.location.hash !== '#achievements') return
+    const frame = requestAnimationFrame(() =>
+      document.getElementById('achievements')?.scrollIntoView({ behavior: 'instant' })
+    )
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  if (!items.length) return null
 
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
-      {/* masthead */}
-      <header className="mx-auto mb-10 max-w-5xl text-center" style={{ ...serif, color: INK }}>
-        <div className="border-y-[3px] border-double py-1" style={{ borderColor: INK }}>
-          <div
-            className="flex items-center justify-between px-1 uppercase"
-            style={{ fontSize: '0.62rem', letterSpacing: '0.2em' }}
-          >
-            <span>GSAL Edition</span>
-            <span className="hidden sm:inline">Honours · Awards · Recognition</span>
-            <span>{items.length} Stories</span>
-          </div>
-        </div>
-        <h2
-          className="py-2 font-black"
-          style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', lineHeight: 1, letterSpacing: '-0.02em' }}
-        >
-          The Achievements Gazette
+    <section
+      id="achievements"
+      aria-labelledby="achievements-heading"
+      className="mx-auto max-w-6xl scroll-mt-22 px-5 pb-6 sm:px-8 sm:pb-10"
+    >
+      <div className="mb-5 flex items-center gap-5">
+        <h2 id="achievements-heading" className="text-[clamp(32px,3vw,52px)] leading-tight font-bold tracking-[-0.02em] text-[#142f3b]">
+          Achievements
         </h2>
-        <div className="border-t" style={{ borderColor: INK }} />
-      </header>
-
-      <div className="grid grid-cols-[320px] justify-center gap-x-10 gap-y-12 min-[760px]:max-[1099px]:grid-cols-[repeat(2,320px)] min-[1100px]:grid-cols-[repeat(3,320px)]">
-        {items.map((item, i) => (
-          <ScrollReveal key={item.id} delay={i * 0.08} className="h-full">
-            <AchievementCard item={item} index={i} onZoom={onZoom} />
-          </ScrollReveal>
-        ))}
+        <div aria-hidden="true" className="h-px flex-1 bg-[#cedbd8]" />
+      </div>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+        {items.map(item => <AchievementCard key={item.id} item={item} onZoom={onZoom} />)}
       </div>
     </section>
   )
