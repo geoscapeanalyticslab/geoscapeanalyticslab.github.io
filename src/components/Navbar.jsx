@@ -1,25 +1,25 @@
-import { useState, useEffect } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 const links = [
   { to: '/',             label: 'Home'          },
-  { to: '/research',     label: 'Research'      },
-  { to: '/projects',     label: 'Projects'      },
-  { to: '/people',       label: 'People'        },
-  { to: '/blogs',        label: 'Blogs'         },
-  { to: '/visualization',label: 'Visualizations' },
-  { to: '/news',         label: 'News'          },
-  { to: '/contact',      label: 'Contact'       },
+  { to: '/research/',     label: 'Research'      },
+  { to: '/projects/',     label: 'Projects'      },
+  { to: '/people/',       label: 'People'        },
+  { to: '/blogs/',        label: 'Blogs'         },
+  { to: '/visualization/',label: 'Visualizations' },
+  { to: '/news/',         label: 'News'          },
+  { to: '/contact/',      label: 'Contact'       },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const { pathname }    = useLocation()
 
-  useEffect(() => setOpen(false), [pathname])
-
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const scrollTop = () => {
+    setOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 bg-white border-b border-gray-200 shadow-sm">

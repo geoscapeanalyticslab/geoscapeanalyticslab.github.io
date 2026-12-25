@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 export default function ScrollReveal({ children, className = '', delay = 0, y = 24 }) {
   const ref = useRef(null)
-  const [vis, setVis] = useState(false)
+  const [vis, setVis] = useState(import.meta.env.SSR)
 
   useEffect(() => {
     const el = ref.current

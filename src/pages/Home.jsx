@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import FeatureBoxes from '../components/FeatureBoxes'
@@ -8,6 +8,22 @@ import { team } from '../data/team'
 import TeamCard from '../components/TeamCard'
 
 const GlobeHero = lazy(() => import('../components/GlobeHero'))
+
+// The 3D background is optional. A missing WebGL context or bundle must
+// never unmount the lab's content, navigation or links.
+class GlobeBoundary extends Component {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    const background = <div className="absolute inset-0 bg-forest-950" />
+    if (import.meta.env.SSR || this.state.failed) return background
+    return <Suspense fallback={background}><GlobeHero /></Suspense>
+  }
+}
 
 /* ─── Word-by-word animated heading ─── */
 function HeroHeading() {
@@ -39,9 +55,7 @@ export default function Home() {
     <>
       {/* ── HERO ── */}
       <section className="relative h-screen min-h-[640px] overflow-hidden bg-forest-950">
-        <Suspense fallback={<div className="absolute inset-0 bg-forest-950" />}>
-          <GlobeHero />
-        </Suspense>
+        <GlobeBoundary />
 
         <div className="relative z-10 h-full flex flex-col justify-center px-8 md:px-16 max-w-4xl pt-[4rem] md:pt-[6rem]">
 
@@ -59,11 +73,11 @@ export default function Home() {
             className="flex flex-wrap gap-4 mt-10"
             style={{ opacity: 0, animation: 'fadeUp 0.6s ease 0.9s forwards' }}
           >
-            <Link to="/research"
+            <Link to="/research/"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-forest-400 hover:bg-forest-300 text-forest-950 font-bold rounded-full transition-all text-sm uppercase tracking-wide shadow-lg shadow-forest-900/40">
               Explore Research <ArrowRight size={15} />
             </Link>
-            <Link to="/people"
+            <Link to="/people/"
               className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/25 hover:border-white/50 text-white font-semibold rounded-full transition-all text-sm uppercase tracking-wide backdrop-blur-sm">
               Meet the Team
             </Link>
@@ -88,8 +102,9 @@ export default function Home() {
             Solving Real-World<br />Geospatial Challenges
           </h2>
           <p className="text-gray-500 mt-5 leading-relaxed">
-            GSAL advances research in GIS, remote sensing, GeoAI, and spatial data analytics for
-            environment, urban planning, agriculture, climate, and disaster risk. We support students
+            GeoScape Analytics Lab (GSAL) is an independent research lab in Lahore, Pakistan.
+            We use GIS, remote sensing, GeoAI and spatial data analysis to study the environment,
+            urban growth, agriculture, climate and disaster risk. We support students
             and researchers in solving geospatial problems using satellite data, mapping tools, and
             machine learning.
           </p>
@@ -98,7 +113,7 @@ export default function Home() {
             enabling applications in forestry, climate resilience, sustainable resource management,
             and data-driven urban planning.
           </p>
-          <Link to="/research"
+          <Link to="/research/"
             className="inline-flex items-center gap-2 mt-8 text-forest-700 font-bold text-sm hover:text-forest-500 transition-colors group">
             View all research areas
             <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
@@ -129,7 +144,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {researchAreas.map((area, i) => (
               <ScrollReveal key={area.id} delay={i * 0.06}>
-                <Link to="/research"
+                <Link to="/research/"
                   className="group bg-white rounded-2xl p-6 border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300 block h-full">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-2xl font-black text-gray-100 group-hover:text-gray-200 transition-colors tabular-nums">
@@ -147,7 +162,7 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-12">
-            <Link to="/research"
+            <Link to="/research/"
               className="inline-flex items-center gap-2 px-8 py-3 border-2 border-forest-700 text-forest-700 font-bold rounded-full hover:bg-forest-700 hover:text-white transition-all text-sm uppercase tracking-wide">
               All Research Areas <ArrowRight size={14} />
             </Link>
@@ -177,7 +192,7 @@ export default function Home() {
         </div>
 
         <div className="text-center mt-12">
-          <Link to="/people"
+          <Link to="/people/"
             className="inline-flex items-center gap-2 px-8 py-3 border-2 border-forest-700 text-forest-700 font-bold rounded-full hover:bg-forest-700 hover:text-white transition-all text-sm uppercase tracking-wide">
             See Full Team <ArrowRight size={14} />
           </Link>
@@ -196,11 +211,11 @@ export default function Home() {
             international scales.
           </p>
           <div className="flex flex-wrap gap-4 justify-center mt-10">
-            <Link to="/contact"
+            <Link to="/contact/"
               className="px-8 py-3.5 bg-forest-400 hover:bg-forest-300 text-forest-950 font-bold rounded-full transition-all text-sm uppercase tracking-wide">
               Get in Touch
             </Link>
-            <Link to="/research"
+            <Link to="/research/"
               className="px-8 py-3.5 border border-forest-700 hover:border-forest-500 text-forest-300 font-semibold rounded-full transition-all text-sm uppercase tracking-wide">
               Publications
             </Link>

@@ -12,18 +12,12 @@ const BOXES = [
   { id: 'sa',  label: 'Spatial\nAnalytics', desc: 'Spatial & statistical modeling',     icon: BarChart3, accent: '#e76f51', speed: 3.3, floatIdx: 2 },
 ]
 
-/* Four distinct float patterns for visual variety */
-const FLOATS = [
-  'floatA', 'floatB', 'floatC', 'floatD',
-]
-
 function FeatureCard({ box, index }) {
   const ref           = useRef(null)
-  const [vis, setVis] = useState(false)
+  const [vis, setVis] = useState(import.meta.env.SSR)
   const [hov, setHov] = useState(false)
   const [shine, setShine] = useState(false)
   const Icon  = box.icon
-  const anim  = FLOATS[box.floatIdx]
   const delay = index * 0.07
 
   useEffect(() => {
