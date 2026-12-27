@@ -113,14 +113,20 @@ export default function Contact() {
               ))}
             </div>
 
-            <a href="https://www.google.com/maps?q=31.4941,74.2987" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.google.com/maps/search/?api=1&query=GeoScape%20Analytics%20Lab%20(GSAL)%2C%20Business%20Incubation%20Center%2C%20University%20of%20the%20Punjab%2C%20Lahore%2C%20Pakistan" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 mt-6 text-xs font-bold text-forest-700 hover:text-forest-500 transition-colors">
               <ExternalLink size={12} /> Open in Google Maps
             </a>
 
-            <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 h-44 flex flex-col items-center justify-center text-gray-300 gap-2">
-              <MapPin size={24} />
-              <span className="text-xs">31°29′N  74°17′E</span>
+            <div className="mt-4 overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-sm">
+              <iframe
+                title="GeoScape Analytics Lab location on Google Maps"
+                src="https://maps.google.com/maps?q=GeoScape%20Analytics%20Lab%20(GSAL)%2C%20Business%20Incubation%20Center%2C%20University%20of%20the%20Punjab%2C%20Lahore%2C%20Pakistan&t=k&z=17&output=embed"
+                className="block h-64 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </ScrollReveal>
         </aside>
