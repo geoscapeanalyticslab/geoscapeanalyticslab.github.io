@@ -77,7 +77,8 @@ export default function Contact() {
                   body: (
                     <>
                       GeoScape Analytics Lab (GSAL)<br />
-                      Lahore, Punjab, Pakistan
+                      IBA, Business Incubation Center (BIC)<br />
+                      University of the Punjab, Lahore, Pakistan
                       <br />
                       <span className="font-mono text-xs text-earth-600 mt-1 inline-block">
                         31°29′38.8″N  74°17′55.3″E
