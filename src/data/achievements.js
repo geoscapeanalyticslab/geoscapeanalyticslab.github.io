@@ -14,6 +14,30 @@
 
 export const achievements = [
   {
+    id: 4,
+    date: '2026-12-27',
+    title: 'Nimra Sarwar — Certificate of Participation',
+    kicker: 'Mountain Day Competition 2026',
+    headline: 'The Silent Retreat: Documenting the Changing Ice of Nalter, Gilgit',
+    caption: 'Nimra Sarwar received a certificate of participation from Save the Third Pole for her film on snow and ice in the Nalter Valley.',
+    org: 'Save the Third Pole',
+    people: 'Nimra Sarwar',
+    image: '/images/team/mountain-day-2026-nimra-sarwar.webp',
+    linkedin: 'https://lnkd.in/p/ddAErHdg',
+  },
+  {
+    id: 5,
+    date: '2026-12-27',
+    title: 'Muhammad Mehdi — Certificate of Participation',
+    kicker: 'Mountain Day Competition 2026',
+    headline: 'The River Doesn’t Know Yet',
+    caption: 'Muhammad Mehdi received a certificate of participation from Save the Third Pole for his film on declining water storage in the Upper Indus Basin.',
+    org: 'Save the Third Pole',
+    people: 'Muhammad Mehdi',
+    image: '/images/team/mountain-day-2026-muhammad-mehdi.webp',
+    linkedin: 'https://lnkd.in/p/ddAErHdg',
+  },
+  {
     id: 3,
     date: '2026-11-25',
     title: '3rd Degree Diploma',
