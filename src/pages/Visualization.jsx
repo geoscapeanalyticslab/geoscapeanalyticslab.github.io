@@ -11,9 +11,8 @@ const VIDEO_BLOCKS = [
   {
     label: 'Population Geography',
     title: 'Pakistan: Where People Live',
-    credit: 'GSAL Viz Series #8 · Muhammad Mehdi',
     description:
-      'The brightest clusters trace the Indus plains and major cities. This animation maps population change with 1 km WorldPop data from 2000 to 2020 and compares city populations from Pakistan’s 2023 census.',
+      'GSAL Viz Series #8 by Muhammad Mehdi. The brightest clusters trace the Indus plains and major cities. This animation maps population change with 1 km WorldPop data from 2000 to 2020 and compares city populations from Pakistan’s 2023 census.',
     links: [
       { network: 'linkedin', label: 'LinkedIn', href: 'https://lnkd.in/p/dif-Ux-y' },
     ],
@@ -484,7 +483,7 @@ function VizCard({ item, index }) {
   )
 }
 
-function VideoBlock({ title, credit, links, file, alt, isActive = true, expanded = false }) {
+function VideoBlock({ title, links, file, alt, isActive = true, expanded = false }) {
   const videoRef = useRef(null)
   const src = `/videos/${file}`
   const poster = `/videos/${file.replace(/\.[^.]+$/, '')}_poster.jpg`
@@ -541,7 +540,6 @@ function VideoBlock({ title, credit, links, file, alt, isActive = true, expanded
       <div className={`flex flex-1 flex-col gap-2 p-4 transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}>
         <h2 className="min-h-[2.7em] line-clamp-2 text-[15px] font-black text-white leading-snug">{title}</h2>
         <div className="relative z-50 mt-auto flex min-h-[2.5rem] flex-wrap items-center justify-end gap-2 pt-1">
-          {credit && <span className="mr-auto min-w-0 flex-1 text-xs leading-snug text-forest-100">{credit}</span>}
           {(links || []).map(link => {
             const Icon = SOCIAL_ICONS[link.network]
             return (
