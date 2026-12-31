@@ -72,7 +72,7 @@ export const team = [
   {
     id: 'hamna-habib',
     name: 'Hamna Habib',
-    role: 'Summer Intern',
+    role: 'Intern',
     title: 'Graduate Researcher',
     photo: '/images/team/Hamna.jpeg',
     bio: '',
@@ -84,7 +84,7 @@ export const team = [
   {
     id: 'shahzaib-ali',
     name: 'Shahzaib Ali',
-    role: 'Summer Intern',
+    role: 'Intern',
     title: '',
     photo: '/images/team/shahzaib.jpeg',
     bio: '',

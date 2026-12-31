@@ -48,12 +48,12 @@ export default function People() {
           </div>
         </section>
 
-        {/* Summer Interns */}
+        {/* Interns */}
         {interns.length > 0 && (
           <section>
             <ScrollReveal>
               <div className="flex items-center gap-4 mb-8">
-                <span className="text-sm font-bold uppercase tracking-widest text-forest-600">Summer Interns</span>
+                <span className="text-sm font-bold uppercase tracking-widest text-forest-600">Interns</span>
                 <div className="flex-1 h-px bg-gray-100" />
               </div>
             </ScrollReveal>
